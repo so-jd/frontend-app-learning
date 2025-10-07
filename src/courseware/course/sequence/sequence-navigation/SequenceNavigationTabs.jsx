@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import { useSelector } from 'react-redux';
 
 import UnitButton from './UnitButton';
 import SequenceNavigationDropdown from './SequenceNavigationDropdown';
@@ -8,10 +9,13 @@ import useIndexOfLastVisibleChild from '../../../../generic/tabs/useIndexOfLastV
 import {
   useIsOnXLDesktop, useIsOnMediumDesktop, useIsOnLargeDesktop, useIsSidebarOpen,
 } from './hooks';
+import useToyoBucksRewards from './useToyoBucksRewards';
 
 const SequenceNavigationTabs = ({
   unitIds, unitId, showCompletion, onNavigate,
 }) => {
+  const { courseId } = useSelector(state => state.courseware);
+  const { rewardsMap } = useToyoBucksRewards(courseId);
   const isSidebarOpen = useIsSidebarOpen(unitId);
   const [
     indexOfLastVisibleChild,
@@ -40,15 +44,20 @@ const SequenceNavigationTabs = ({
           style={shouldDisplayDropdown ? invisibleStyle : null}
           ref={containerRef}
         >
-          {unitIds.map(buttonUnitId => (
-            <UnitButton
-              key={buttonUnitId}
-              unitId={buttonUnitId}
-              isActive={unitId === buttonUnitId}
-              showCompletion={showCompletion}
-              onClick={onNavigate}
-            />
-          ))}
+          {unitIds.map(buttonUnitId => {
+            const reward = rewardsMap[buttonUnitId];
+            return (
+              <UnitButton
+                key={buttonUnitId}
+                unitId={buttonUnitId}
+                isActive={unitId === buttonUnitId}
+                showCompletion={showCompletion}
+                onClick={onNavigate}
+                toyoBucksReward={reward?.rewardAmount}
+                toyoBucksClaimed={reward?.claimed}
+              />
+            );
+          })}
         </div>
       </div>
       {shouldDisplayDropdown && (

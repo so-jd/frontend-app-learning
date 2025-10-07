@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { connect, useSelector } from 'react-redux';
 import classNames from 'classnames';
-import { Button, Icon } from '@openedx/paragon';
+import { Button, Icon, Badge } from '@openedx/paragon';
 import { Bookmark } from '@openedx/paragon/icons';
 
 import UnitIcon from './UnitIcon';
@@ -20,6 +20,8 @@ const UnitButton = ({
   unitId,
   className,
   showTitle,
+  toyoBucksReward,
+  toyoBucksClaimed,
 }) => {
   const { courseId, sequenceId } = useSelector(state => state.courseware);
   const { pathname } = useLocation();
@@ -30,12 +32,14 @@ const UnitButton = ({
     onClick(unitId);
   }, [onClick, unitId]);
 
+  const hasToyoBucks = toyoBucksReward && toyoBucksReward > 0;
+
   return (
     <Button
       className={classNames({
         active: isActive,
         complete: showCompletion && complete,
-      }, className)}
+      }, className, 'position-relative')}
       variant="link"
       onClick={handleClick}
       title={title}
@@ -45,6 +49,15 @@ const UnitButton = ({
       <UnitIcon type={contentType} />
       {showTitle && <span className="unit-title">{title}</span>}
       {showCompletion && complete ? <CompleteIcon size="sm" className="text-success ml-2" /> : null}
+      {hasToyoBucks && (
+        <Badge
+          variant={toyoBucksClaimed ? 'success' : 'info'}
+          className="small position-absolute"
+          style={{ top: '-8px', left: '50%', transform: 'translateX(-50%)', fontSize: '0.7rem', whiteSpace: 'nowrap' }}
+        >
+          {toyoBucksClaimed ? '✓ ' : ''}{toyoBucksReward} TB
+        </Badge>
+      )}
       {bookmarked ? (
         <Icon
           data-testid="bookmark-icon"
@@ -68,6 +81,8 @@ UnitButton.propTypes = {
   showTitle: PropTypes.bool,
   title: PropTypes.string.isRequired,
   unitId: PropTypes.string.isRequired,
+  toyoBucksReward: PropTypes.number,
+  toyoBucksClaimed: PropTypes.bool,
 };
 
 UnitButton.defaultProps = {
@@ -77,6 +92,8 @@ UnitButton.defaultProps = {
   complete: false,
   showTitle: false,
   showCompletion: true,
+  toyoBucksReward: null,
+  toyoBucksClaimed: false,
 };
 
 const mapStateToProps = (state, props) => {

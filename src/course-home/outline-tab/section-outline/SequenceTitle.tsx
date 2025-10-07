@@ -1,12 +1,13 @@
 import React from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { Link } from 'react-router-dom';
-import { Icon } from '@openedx/paragon';
+import { Icon, Badge } from '@openedx/paragon';
 import { CheckCircleOutline, CheckCircle } from '@openedx/paragon/icons';
 
 import EffortEstimate from '../../../shared/effort-estimate';
 import messages from '../messages';
 import { useContextId } from '../../../data/hooks';
+import useToyoBucksForSequence from './useToyoBucksForSequence';
 
 interface Props {
   complete: boolean;
@@ -25,8 +26,11 @@ const SequenceTitle: React.FC<Props> = ({
 }) => {
   const intl = useIntl();
   const courseId = useContextId();
+  const { totalReward, claimedReward } = useToyoBucksForSequence(courseId, id);
   const coursewareUrl = <Link to={`/course/${courseId}/${id}`}>{title}</Link>;
   const displayTitle = showLink ? coursewareUrl : title;
+
+  const hasToyoBucks = totalReward > 0;
 
   return (
     <div className="row w-100 m-0">
@@ -55,6 +59,15 @@ const SequenceTitle: React.FC<Props> = ({
           , {intl.formatMessage(complete ? messages.completedAssignment : messages.incompleteAssignment)}
         </span>
         <EffortEstimate className="ml-3 align-middle" block={sequence} />
+        {hasToyoBucks && (
+          <Badge
+            variant={claimedReward === totalReward ? 'success' : 'info'}
+            className="ml-2 align-middle"
+            style={{ fontSize: '0.75rem' }}
+          >
+            {claimedReward}/{totalReward} TB
+          </Badge>
+        )}
       </div>
     </div>
   );

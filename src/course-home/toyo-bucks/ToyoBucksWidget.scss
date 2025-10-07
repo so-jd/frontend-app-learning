@@ -1,0 +1,115 @@
+.toyo-bucks-widget {
+  .toyo-bucks-header-icon {
+    color: #ffc107;
+    font-size: 1.5rem;
+  }
+
+  .toyo-bucks-balance-section {
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+    border-radius: 0.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+
+    .toyo-bucks-label {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .toyo-bucks-balance-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+  }
+
+  .toyo-bucks-course-section {
+    .toyo-bucks-section-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #212529;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .toyo-bucks-stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.625rem;
+
+      .toyo-bucks-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+        .toyo-bucks-stat-label {
+          font-size: 0.875rem;
+          color: #6c757d;
+        }
+
+        .toyo-bucks-stat-value {
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: #212529;
+
+          &.toyo-bucks-earned {
+            color: #28a745;
+          }
+
+          &.toyo-bucks-remaining {
+            color: #ffc107;
+          }
+        }
+      }
+    }
+
+    .toyo-bucks-progress-section {
+      padding-top: 0.75rem;
+      border-top: 1px solid #e9ecef;
+
+      .toyo-bucks-progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .toyo-bucks-progress-label {
+          font-size: 0.875rem;
+          color: #6c757d;
+          font-weight: 500;
+        }
+
+        .toyo-bucks-progress-percent {
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: #ffc107;
+        }
+      }
+
+      .toyo-bucks-progress-bar {
+        height: 8px;
+
+        .progress-bar {
+          background: linear-gradient(90deg, #ffc107 0%, #ffb300 100%);
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 767px) {
+  .toyo-bucks-widget {
+    .toyo-bucks-balance-section {
+      padding: 1rem;
+
+      .toyo-bucks-balance-amount {
+        font-size: 1.75rem;
+      }
+    }
+  }
+}

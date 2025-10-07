@@ -27,6 +27,8 @@ import WelcomeMessage from './widgets/WelcomeMessage';
 import ProctoringInfoPanel from './widgets/ProctoringInfoPanel';
 import AccountActivationAlert from '../../alerts/logistration-alert/AccountActivationAlert';
 import CourseHomeSectionOutlineSlot from '../../plugin-slots/CourseHomeSectionOutlineSlot';
+import { ToyoBucksWidget } from '../toyo-bucks';
+import ToyoBucksSummary from './ToyoBucksSummary';
 
 const OutlineTab = () => {
   const intl = useIntl();
@@ -121,6 +123,7 @@ const OutlineTab = () => {
       <div data-learner-type={learnerType} className="row w-100 mx-0 my-3 justify-content-between">
         <div className="col-12 col-sm-auto p-0">
           <div role="heading" aria-level="1" className="h2">{title}</div>
+          <ToyoBucksSummary courseId={courseId} />
         </div>
       </div>
       <div className="row course-outline-tab">
@@ -172,6 +175,7 @@ const OutlineTab = () => {
         {rootCourseId && (
           <div className="col col-12 col-md-4">
             <ProctoringInfoPanel />
+            <ToyoBucksWidget courseId={courseId} />
             { /** Defer showing the goal widget until the ProctoringInfoPanel has resolved or has been determined as
              disabled to avoid components bouncing around too much as screen is rendered */ }
             {(!enableProctoredExams || proctoringPanelStatus === 'loaded') && weeklyLearningGoalEnabled && (
